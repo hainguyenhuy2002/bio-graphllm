@@ -1,9 +1,10 @@
+import { profiles } from "./drug-profiles.js?v=4";
 const contexts = [
-  {key:"liver_cancer", name:"Liver cancer", image:"liver", pdo:60, lines:1, note:"Huh-7 is a hepatocellular carcinoma cell line. The source slide does not specify a liver cancer subtype.", pairs:[["Sorafenib","TTI-101"]]},
-  {key:"gastric_cancer", name:"Gastric cancer", image:"gastric", pdo:14, lines:10, note:"This panel uses nine colorectal cell lines and PANC-1 as gastrointestinal proxies. It contains no gastric-derived cell line.", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
-  {key:"colon_cancer", name:"Colon cancer", image:"colon", pdo:20, lines:10, note:"The colorectal panel includes SW837, a rectal-derived proxy. The two source regimens are FOLFOX plus either bortezomib or cucurbitacin I.", regimens:[["Oxaliplatin","Leucovorin","Fluorouracil","Bortezomib"],["Oxaliplatin","Leucovorin","Fluorouracil","Cucurbitacin I"]]},
-  {key:"biliary_tract_cancer", name:"Biliary tract cancer", image:"biliary", pdo:15, lines:1, note:"PANC-1 is a pancreatic ductal adenocarcinoma line used as a biliary proxy. No verified biliary-derived line was available.", pairs:[["Pertuzumab","HLX22"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"],["Pertuzumab","Trastuzumab rezetecan"]]},
-  {key:"breast_cancer", name:"Breast cancer", image:"breast", pdo:11, lines:10, note:"The panel uses breast-derived cell lines. It spans different receptor backgrounds and should not be interpreted as a uniformly HER2-positive panel.", pairs:[["Trastuzumab rezetecan","HLX22"],["Pertuzumab","Trastuzumab rezetecan"],["Pertuzumab","HLX22"]]},
+  {key:"liver_cancer", name:"Liver cancer", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
+  {key:"gastric_cancer", name:"Gastric cancer", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
+  {key:"colon_cancer", name:"Colon cancer", image:"colon", regimens:[["Oxaliplatin","Leucovorin","Fluorouracil","Bortezomib"],["Oxaliplatin","Leucovorin","Fluorouracil","Cucurbitacin I"]]},
+  {key:"biliary_tract_cancer", name:"Biliary tract cancer", image:"biliary", pairs:[["Pertuzumab","HLX22"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"],["Pertuzumab","Trastuzumab rezetecan"]]},
+  {key:"breast_cancer", name:"Breast cancer", image:"breast", pairs:[["Trastuzumab rezetecan","HLX22"],["Pertuzumab","Trastuzumab rezetecan"],["Pertuzumab","HLX22"]]},
 ];
 const byId = (id) => document.getElementById(id);
 const state = {rows: [], index: -1, request: null, illustration: "breast"};
@@ -12,9 +13,12 @@ const results = byId("results-live");
 const description = byId("results-note");
 const status = byId("model-status");
 const detail = byId("selected-pair");
-const limit = byId("top-k");
+const limit = byId("rank-count");
+const drugProfiles = byId("drug-profiles");
+const RANK_LIMIT = 15;
 const number = new Intl.NumberFormat("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
-const identify = (...names) => names.map((name) => name.trim().toLowerCase()).sort().join("|");
+const canonicalDrug = (name) => name.trim().toLowerCase() === "5-fu" ? "fluorouracil" : name.trim().toLowerCase();
+const identify = (...names) => names.map(canonicalDrug).sort().join("|");
 const pairKey = (row) => identify(row.drug1, row.drug2);
 
 function element(tag, className, text) {
@@ -24,16 +28,13 @@ function element(tag, className, text) {
   return node;
 }
 
-function hospitalSource(context, row) {
+function isEmphasized(context, row) {
   const key = pairKey(row);
-  if (context.pairs?.some((pair) => identify(...pair) === key)) return "Pair listed in the hospital PDO slide.";
-  const source = context.regimens?.filter((regimen) => {
+  if (context.pairs?.some((pair) => identify(...pair) === key)) return true;
+  return context.regimens?.some((regimen) => {
     const names = new Set(regimen.map((name) => name.toLowerCase()));
-    return names.has(row.drug1.toLowerCase()) && names.has(row.drug2.toLowerCase());
-  });
-  return source?.length
-    ? "Pairwise expansion of " + source.map((regimen) => regimen.join(" + ")).join(" or ") + "."
-    : "";
+    return names.has(canonicalDrug(row.drug1)) && names.has(canonicalDrug(row.drug2));
+  }) ?? false;
 }
 
 function updateStatus(value, text) {
@@ -50,7 +51,7 @@ function showContext(context) {
     const image = element("img", "organ-image");
     image.width = 580;
     image.height = 366;
-    image.src = "/assets/" + context.image + ".svg";
+    image.src = "/assets/" + context.image + ".svg?v=2";
     image.alt = "Anatomy schematic for " + context.name.toLowerCase();
     image.decode().catch(() => {}).then(() => {
       if (state.plateRevision !== revision) return;
@@ -65,7 +66,7 @@ function showContext(context) {
   byId("plate-index").textContent = String(contexts.indexOf(context)+1).padStart(2,"0") + " / 05";
   byId("plate-name").textContent = context.name;
   const mobileImage = byId("mobile-image");
-  const mobileSource = "/assets/" + context.image + ".svg";
+  const mobileSource = "/assets/" + context.image + ".svg?v=2";
   if (mobileImage.getAttribute("src") !== mobileSource) {
     mobileImage.src = mobileSource;
     mobileImage.alt = "Anatomy schematic for " + context.name.toLowerCase();
@@ -74,10 +75,6 @@ function showContext(context) {
     }
   }
   byId("mobile-name").textContent = context.name;
-  byId("context-title").textContent = context.name;
-  byId("pdo-count").textContent = context.pdo;
-  byId("line-count").textContent = context.lines;
-  byId("context-note").textContent = context.note;
   for (const button of selectors.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.context === context.key));
   }
@@ -87,17 +84,51 @@ function selectPair(context, index) {
   const row = state.rows[index];
   if (!row) return;
   state.index = index;
-  for (const button of results.querySelectorAll("[data-pair]")) button.setAttribute("aria-pressed", String(Number(button.dataset.pair) === index));
-  const names = element("p", "pair-drugs");
-  names.append(document.createTextNode(row.drug1), element("span", "", "+"), document.createTextNode(row.drug2));
+  for (const button of results.querySelectorAll("[data-pair]")) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.pair) === index));
+  }
   const score = element("div", "pair-score");
-  score.append(element("b", "", number.format(row.synergy_score)), element("span", "", "Predicted Bliss"));
-  const provenance = hospitalSource(context, row) || "Historical DrugComb candidate in this cancer panel.";
-  detail.closest(".pair-panel").classList.toggle("is-pdo", Boolean(hospitalSource(context, row)));
-  const badge = hospitalSource(context, row) ? element("span", "pdo-label", context.regimens ? "Hospital regimen pair" : "Hospital slide pair") : null;
-  detail.replaceChildren(...(badge ? [badge] : []), names, score, element("p", "pair-note", provenance));
+  score.append(element("b", "", number.format(row.synergy_score)), element("span", "", "Predicted synergy score"));
+  const structures = element("div", "structure-grid");
+  const summaries = [];
+  for (const name of [row.drug1, row.drug2]) {
+    const drug = profiles[name.trim().toLowerCase()];
+    const figure = element("figure", "drug-structure");
+    if (drug?.figure) {
+      const image = element("img", "compound-image");
+      image.src = "/assets/molecules/" + drug.figure + ".svg?v=3";
+      image.alt = drug.caption + " for " + name;
+      image.width = 300;
+      image.height = 180;
+      figure.append(image);
+    } else {
+      figure.append(element("div", "structure-empty", "Structure unavailable"));
+    }
+    const caption = element("figcaption");
+    caption.append(element("strong", "", name));
+    if (drug?.figure) caption.append(element("small", "", drug.caption));
+    figure.append(caption);
+    structures.append(figure);
+    const profile = element("article", "drug-profile");
+    profile.append(element("h3", "", name));
+    if (drug) {
+      profile.append(element("div", "drug-class", drug.type), element("p", "", drug.desc));
+      if (drug.source) {
+        const link = element("a", "source-link", drug.sourceName + " ↗");
+        link.href = drug.source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        profile.append(link);
+      }
+    } else {
+      profile.append(element("p", "", "A curated molecular profile is currently unavailable."));
+    }
+    summaries.push(profile);
+  }
+  detail.replaceChildren(score, structures);
+  drugProfiles.replaceChildren(...summaries);
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    detail.animate([{opacity: 0.55, transform: "translateY(3px)"}, {opacity: 1, transform: "none"}], {duration: 240, easing: "ease-out"});
+    detail.animate([{opacity: 0.58, transform: "translateY(3px)"}, {opacity: 1, transform: "none"}], {duration: 230, easing: "ease-out"});
   }
 }
 
@@ -111,18 +142,17 @@ function showRows(context, rows) {
   const group = element("div", "rank-table");
   const header = element("div", "table-head");
   header.setAttribute("aria-hidden","true");
-  header.append(element("span", "", "#"), element("span", "", "Drug combination"), element("span", "", "Bliss score"));
+  header.append(element("span", "", "#"), element("span", "", "Drug combination"), element("span", "", "Synergy score"));
   group.append(header);
-  const firstPdo = rows.findIndex((row) => hospitalSource(context, row));
+  const firstPriority = rows.findIndex((row) => isEmphasized(context, row));
   rows.forEach((row, index) => {
-    const source = hospitalSource(context, row);
-    const item = element("button", "rank-row" + (source ? " is-pdo" : "") + (index === firstPdo ? " pdo-lead" : ""));
+    const emphasized = isEmphasized(context, row);
+    const item = element("button", "rank-row" + (emphasized ? " is-emphasized" : ""));
     item.type = "button";
     item.dataset.pair = index;
     item.setAttribute("aria-pressed", "false");
     const names = element("span", "drug-names");
     names.append(element("span", "", row.drug1), element("span", "plus", "+"), element("span", "", row.drug2));
-    if (source) names.append(element("span", "pdo-label", context.regimens ? "Regimen pair" : "Hospital PDO"));
     const metric = element("span", "score-cell");
     const bar = element("span", "bar");
     bar.setAttribute("aria-hidden", "true");
@@ -134,7 +164,8 @@ function showRows(context, rows) {
     group.append(item);
   });
   results.replaceChildren(group);
-  selectPair(context, Math.max(0, firstPdo));
+  results.scrollTop = 0;
+  selectPair(context, Math.max(0, firstPriority));
 }
 
 async function load(context, {save = true} = {}) {
@@ -143,11 +174,12 @@ async function load(context, {save = true} = {}) {
   state.request = request;
   state.context = context;
   state.rows = [];
-  const k = Number(limit.value);
+  const k = RANK_LIMIT;
+  limit.textContent = "";
   if (save) {
     const url = new URL(window.location.href);
     url.searchParams.set("cancer", context.key);
-    url.searchParams.set("top_k", k);
+    url.searchParams.delete("top_k");
     window.history.replaceState(null, "", url);
   }
   showContext(context);
@@ -158,9 +190,8 @@ async function load(context, {save = true} = {}) {
   skeleton.append(element("span"), element("span"), element("span"));
   results.replaceChildren(skeleton);
   results.setAttribute("aria-busy","true");
-  byId("hospital-key").hidden = true;
-  detail.closest(".pair-panel").classList.remove("is-pdo");
-  detail.replaceChildren(element("p","muted","Waiting for ranked pairs…"));
+  detail.replaceChildren(element("p","muted","Loading pair details…"));
+  drugProfiles.replaceChildren(element("p","muted","Loading drug profiles…"));
   try {
     const query = new URLSearchParams({cancer_type:context.key, top_k:k});
     const response = await fetch("/api/rankings?" + query.toString(), {signal:request.signal});
@@ -168,9 +199,8 @@ async function load(context, {save = true} = {}) {
     const rows = await response.json();
     if (request.signal.aborted) return;
     if (!Array.isArray(rows) || rows.some((row) => typeof row.drug1 !== "string" || typeof row.drug2 !== "string" || !Number.isFinite(row.synergy_score))) throw new Error("Invalid ranking data");
-    const pdoCount = rows.filter((row) => hospitalSource(context, row)).length;
-    byId("hospital-key").hidden = !pdoCount;
-    description.textContent = context.name + " · " + rows.length + (rows.length === 1 ? " pair" : " pairs") + (pdoCount ? " · " + pdoCount + " linked to the hospital slide" : "");
+    limit.textContent = rows.length < RANK_LIMIT ? rows.length + " available" : "Top " + RANK_LIMIT;
+    description.textContent = context.name;
     showRows(context, rows);
     updateStatus("live", "Live scores");
   } catch (error) {
@@ -181,7 +211,8 @@ async function load(context, {save = true} = {}) {
     retry.type = "button";
     retry.addEventListener("click", () => load(context));
     results.replaceChildren(element("p","empty","The ranking service is temporarily unavailable."), retry);
-    detail.replaceChildren(element("p","muted","Pair details will appear when the rankings load."));
+    detail.replaceChildren(element("p","muted","Pair details unavailable."));
+    drugProfiles.replaceChildren(element("p","muted","Drug profiles unavailable."));
   } finally {
     if (!request.signal.aborted) results.setAttribute("aria-busy","false");
   }
@@ -193,15 +224,12 @@ for (const context of contexts) {
   button.dataset.context = context.key;
   button.setAttribute("aria-pressed","false");
   const image = element("img");
-  image.src = "/assets/" + context.image + ".svg";
+  image.src = "/assets/" + context.image + ".svg?v=2";
   image.alt = "";
   const title = element("span","",context.name);
-  title.append(element("small","",context.pdo + " PDO cases"));
   button.append(image, title);
   button.addEventListener("click", () => { if (state.context !== context) load(context); });
   selectors.append(button);
 }
-limit.addEventListener("change", () => load(state.context));
 const parameters = new URLSearchParams(window.location.search);
-if (["3", "5", "10"].includes(parameters.get("top_k"))) limit.value = parameters.get("top_k");
 load(contexts.find((context) => context.key === parameters.get("cancer")) || contexts[4], {save:false});

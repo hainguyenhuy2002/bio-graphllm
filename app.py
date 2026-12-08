@@ -40,9 +40,9 @@ async def atlas_health():
 
 
 @app.get("/api/rankings")
-async def rankings(request: Request, cancer_type: str, top_k: int = 10):
-    if cancer_type not in TYPES or not 1 <= top_k <= 10:
-        return JSONResponse({"detail": "Choose a supported cancer type and a limit from 1 to 10."}, 422)
+async def rankings(request: Request, cancer_type: str, top_k: int = 15):
+    if cancer_type not in TYPES or not 1 <= top_k <= 15:
+        return JSONResponse({"detail": "Choose a supported cancer type and a limit from 1 to 15."}, 422)
     try:
         result = await request.app.state.upstream.get(
             f"{UPSTREAM}/drug-combinations/by-cancer",

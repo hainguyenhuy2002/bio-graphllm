@@ -21,3 +21,7 @@ On cluster43, `synergy-atlas` is a byobu window in the `dspi-api` session.
 The public ngrok domain points to the web process on port 4173, which forwards the
 established DSPI routes to port 8080. The demo is at
 [Synergy Atlas](https://catalog-broiler-lunchbox.ngrok-free.dev/synergy-atlas/).
+
+### Structure assets
+
+The explorer requests up to 15 results for each cancer. Model results are ordered by score. Drug profiles link to PubChem or the NCI Drug Dictionary. The 2D chemical drawings are generated from PubChem SDF records and a connected DrugBank representation for oxaliplatin with `scripts/generate_molecules.py` (RDKit is needed only to regenerate those files). Antibody and antibody–drug conjugate figures are architecture schematics.
