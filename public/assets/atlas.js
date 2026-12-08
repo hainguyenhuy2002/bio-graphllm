@@ -19,7 +19,10 @@ const detail = byId("selected-pair");
 const limit = byId("rank-count");
 const rankOptions = document.querySelectorAll("[data-rank-limit]");
 const drugProfiles = byId("drug-profiles");
+const rankingLoader = byId("ranking-loader");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const MAX_RANK_LIMIT = 15;
+const SWITCH_DURATION_MS = 480;
 const number = new Intl.NumberFormat("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
 const canonicalDrug = (name) => name.trim().toLowerCase() === "5-fu" ? "fluorouracil" : name.trim().toLowerCase();
 const identify = (...names) => names.map(canonicalDrug).sort().join("|");
@@ -151,7 +154,7 @@ function selectPair(context, index) {
   }
   detail.replaceChildren(score, structures);
   drugProfiles.replaceChildren(...summaries);
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!reduceMotion.matches) {
     detail.animate([{opacity: 0.58, transform: "translateY(3px)"}, {opacity: 1, transform: "none"}], {duration: 230, easing: "ease-out"});
   }
 }
@@ -220,6 +223,7 @@ function renderRankings(context, rows, selectedIndex) {
   showRows(context, visible, selectedIndex);
   updateStatus("live", "Live scores");
   results.setAttribute("aria-busy", "false");
+  selectors.removeAttribute("data-switching");
 }
 
 async function load(context, {save = true} = {}) {
@@ -234,23 +238,27 @@ async function load(context, {save = true} = {}) {
   }
   showContext(context);
   const cached = rankingCache.get(context.key);
-  if (cached) {
+  const animateSwitch = save && !reduceMotion.matches;
+  if (cached && !animateSwitch) {
     renderRankings(context, cached);
     return;
   }
   state.rows = [];
   limit.textContent = "";
-  updateStatus("loading", "Loading scores");
-  description.textContent = "Loading " + context.name.toLowerCase() + " rankings…";
-  const skeleton = element("div", "loading");
-  skeleton.setAttribute("aria-hidden","true");
-  skeleton.append(element("span"), element("span"), element("span"));
-  results.replaceChildren(skeleton);
-  results.setAttribute("aria-busy","true");
-  detail.replaceChildren(element("p","muted","Loading pair details…"));
-  drugProfiles.replaceChildren(element("p","muted","Loading drug profiles…"));
+  const message = cached ? "Opening rankings…" : "Loading rankings…";
+  if (!cached) updateStatus("loading", "Loading scores");
+  description.textContent = context.name;
+  const loader = rankingLoader.content.cloneNode(true);
+  loader.querySelector(".rank-loading-label").textContent = message;
+  results.setAttribute("aria-busy", "true");
+  selectors.setAttribute("data-switching", "");
+  results.replaceChildren(loader);
+  results.scrollTop = 0;
+  detail.replaceChildren(element("p", "muted", message));
+  drugProfiles.replaceChildren(element("p", "muted", message));
   try {
-    const rows = await fetchRankings(context);
+    const transition = animateSwitch && new Promise((resolve) => window.setTimeout(resolve, SWITCH_DURATION_MS));
+    const [rows] = await Promise.all([cached ?? fetchRankings(context), transition]);
     if (state.selection === selection) renderRankings(context, rows);
   } catch {
     if (state.selection !== selection) return;
@@ -263,6 +271,7 @@ async function load(context, {save = true} = {}) {
     detail.replaceChildren(element("p","muted","Pair details unavailable."));
     drugProfiles.replaceChildren(element("p","muted","Drug profiles unavailable."));
     results.setAttribute("aria-busy", "false");
+    selectors.removeAttribute("data-switching");
   }
 }
 
@@ -288,7 +297,9 @@ for (const button of rankOptions) {
       option.setAttribute("aria-pressed", String(option === button));
     }
     const rows = rankingCache.get(state.context.key);
-    if (rows) renderRankings(state.context, rows, state.index);
+    if (rows && results.getAttribute("aria-busy") !== "true") {
+      renderRankings(state.context, rows, state.index);
+    }
   });
 }
 

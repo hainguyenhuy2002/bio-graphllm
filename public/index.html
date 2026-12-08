@@ -8,8 +8,8 @@
   <title>Synergy Atlas · Bio-GraphLLM</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/atlas.css?v=7">
-  <script type="module" src="/assets/atlas.js?v=9"></script>
+  <link rel="stylesheet" href="/assets/atlas.css?v=8">
+  <script type="module" src="/assets/atlas.js?v=10"></script>
 </head>
 <body>
   <a class="skip" href="#explorer">Skip to the explorer</a>
@@ -53,7 +53,7 @@
             <span id="results-note">Liver cancer</span>
             <output class="limit" id="rank-count" aria-live="polite"></output>
           </div>
-          <div id="results-live" class="rank-scroll" role="region" tabindex="0" aria-label="Scrollable ranked drug combinations" aria-live="polite"><div class="loading"><span></span><span></span><span></span></div></div>
+          <div id="results-live" class="rank-scroll" role="region" tabindex="0" aria-label="Scrollable ranked drug combinations" aria-live="polite" aria-busy="true"></div>
         </section>
         <aside class="context-column">
           <section class="panel pair-panel" aria-labelledby="pair-title">
@@ -68,6 +68,26 @@
       </div>
     </section>
   </main>
+  <template id="ranking-loader">
+    <div class="rank-loading">
+      <svg class="cell-scan" viewBox="0 0 160 146" width="160" height="146" aria-hidden="true" focusable="false">
+        <circle cx="80" cy="73" r="69" fill="#eaf2e8"/>
+        <circle cx="80" cy="73" r="58" fill="#f6faf3" stroke="#bad3be" stroke-dasharray="2 5"/>
+        <g class="cell-outline">
+          <path d="M38 76C35 58 42 43 58 36C67 32 75 34 84 30C102 27 121 39 125 56C131 72 119 84 115 98C107 116 83 121 65 113C50 107 40 96 38 76Z" fill="#d7ead7" stroke="#457d63" stroke-width="1.6"/>
+          <path d="M43 75C40 62 47 47 60 42C68 38 76 40 86 36C101 33 116 43 120 58C125 71 115 84 110 96C103 110 85 115 67 108C55 103 46 91 43 75Z" fill="none" stroke="#8bb598"/>
+          <path d="M59 90c-8-4-10-10-8-14 3-5 10-2 13 2 4 6 2 15-5 12Zm43-41c5-4 12-1 11 4-1 5-8 8-12 7-5-1-4-7 1-11Zm-2 42c5-3 10 0 9 5-2 5-9 8-12 4-3-3-1-7 3-9Z" fill="#8ab697" stroke="#52866a"/>
+          <path d="M73 48c4-3 8-3 13-2m-9 58c4 2 8 2 11 1m-34-43c2-5 6-8 10-9" fill="none" stroke="#78a98a" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="82" cy="74" rx="18" ry="19" transform="rotate(25 82 74)" fill="#b1d4b8" stroke="#4e8568" stroke-width="1.5"/>
+          <circle cx="85" cy="71" r="6" fill="#5e9876"/>
+          <path d="M72 77c3 6 8 9 14 7" fill="none" stroke="#6c9f7e" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <circle class="cell-scan-orbit" cx="80" cy="73" r="58" pathLength="100" fill="none" stroke="#3f8b69" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="17 83"/>
+        <path d="M13 73h11m112 0h11M80 6v10m0 114v10" fill="none" stroke="#90b69e" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="rank-loading-label"></div>
+    </div>
+  </template>
   <dialog id="structure-dialog" class="structure-dialog" aria-labelledby="structure-title">
     <div class="structure-dialog-header"><h2 id="structure-title"></h2>
     <form method="dialog"><button type="submit" id="close-structure" aria-label="Close structure view">×</button></form></div>
