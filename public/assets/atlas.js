@@ -1,4 +1,4 @@
-import { profiles } from "./drug-profiles.js?v=4";
+import { profiles } from "./drug-profiles.js?v=5";
 const contexts = [
   {key:"liver_cancer", name:"Liver cancer", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
   {key:"gastric_cancer", name:"Gastric cancer", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
@@ -80,6 +80,17 @@ function showContext(context) {
   }
 }
 
+function openStructure(name, drug, source) {
+  const dialog = byId("structure-dialog");
+  const image = byId("structure-image");
+  byId("structure-title").textContent = name;
+  byId("structure-caption").textContent = drug.caption;
+  image.src = source;
+  image.alt = drug.caption + " for " + name;
+  dialog.showModal();
+  byId("close-structure").focus();
+}
+
 function selectPair(context, index) {
   const row = state.rows[index];
   if (!row) return;
@@ -96,11 +107,19 @@ function selectPair(context, index) {
     const figure = element("figure", "drug-structure");
     if (drug?.figure) {
       const image = element("img", "compound-image");
-      image.src = "/assets/molecules/" + drug.figure + ".svg?v=3";
-      image.alt = drug.caption + " for " + name;
-      image.width = 300;
-      image.height = 180;
-      figure.append(image);
+      const source = "/assets/molecules/" + drug.figure + ".svg?v=5";
+      image.src = source;
+      image.alt = "";
+      image.width = 560;
+      image.height = 340;
+      const expand = element("button", "compound-expand");
+      expand.type = "button";
+      expand.setAttribute("aria-label", "Enlarge " + name + " structure");
+      const icon = element("span", "expand-glyph", "⤢");
+      icon.setAttribute("aria-hidden", "true");
+      expand.append(image, icon);
+      expand.addEventListener("click", () => openStructure(name, drug, source));
+      figure.append(expand);
     } else {
       figure.append(element("div", "structure-empty", "Structure unavailable"));
     }

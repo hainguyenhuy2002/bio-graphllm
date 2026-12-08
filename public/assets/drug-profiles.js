@@ -267,3 +267,25 @@ profiles["5-fu"] = profiles["fluorouracil"];
 profiles["clomifene citrate"] = profiles["clomiphene citrate"];
 profiles["oxaliplatin"].source = "https://go.drugbank.com/drugs/DB00526";
 profiles["oxaliplatin"].sourceName = "DrugBank";
+
+Object.assign(profiles["pertuzumab"], {
+  caption: "Experimental Fab backbone · PDB 1S78",
+  source: "https://www.rcsb.org/structure/1S78",
+  sourceName: "RCSB PDB",
+});
+Object.assign(profiles["hlx22"], {
+  caption: "HER2 domain IV binding schematic",
+  desc: "Humanized anti-HER2 IgG1 antibody with a reported epitope in extracellular domain IV. The source study modeled the binding pose.",
+  source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11232313/",
+  sourceName: "Epitope study",
+});
+Object.assign(profiles["trastuzumab deruxtecan"], {
+  caption: "Fab reference and DXd linker–payload precursor",
+  source: "https://pubchem.ncbi.nlm.nih.gov/compound/118305111",
+  sourceName: "PubChem linker–payload",
+});
+Object.assign(profiles["trastuzumab rezetecan"], {
+  caption: "Fab reference and rezetecan linker–payload precursor",
+  source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200682/",
+  sourceName: "SHR-A1811 structure study",
+});

@@ -26,3 +26,22 @@
 .drug-structure{overflow:hidden;min-width:0;display:flex;flex-direction:column;margin:0;border:1px solid #d7e5d7;border-radius:10px;background:#f0f6ed}.compound-image,.structure-empty{width:100%;aspect-ratio:5/3;height:auto;object-fit:contain}.structure-empty{display:grid;place-items:center;color:#60756a;font-size:11px;text-align:center;padding:5px}.drug-structure figcaption{padding:8px;background:#f8fbf5;border-top:1px solid #dce7d8;text-align:center;line-height:1.3;overflow-wrap:anywhere;flex:1}.drug-structure figcaption strong{font-size:12px;display:block}.drug-structure figcaption small{font-size:9px;color:#52695b;display:block;margin-top:3px}
 .drug-profile{padding:12px 0 10px;border-bottom:1px solid #cddccc}.drug-profile:last-child{border-bottom:0;padding-bottom:0}.drug-profile h3{font-size:14px;margin:0;overflow-wrap:anywhere}.drug-class{font-size:10px;font-weight:700;color:#345c4a;margin-top:4px}.drug-profile p{font-size:12px!important;margin:5px 0!important;line-height:1.5}.source-link{font-size:10px;color:#285344;font-weight:700;text-underline-offset:2px}
 @media(max-width:630px){.hero h1{font-size:clamp(46px,10vw,66px)}.rank-scroll{max-height:430px}.explorer{padding-bottom:23px}}
+
+/* Keep the two structure plates large enough to inspect without opening them. */
+.ranking-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.12fr)}
+.context-column{min-width:0}
+.structure-grid{gap:13px}
+.compound-expand{position:relative;display:block;width:100%;padding:4px 5px;border:0;background:transparent;color:#305e4b;border-radius:9px 9px 0 0}
+.compound-expand:hover{background:#e8f3e7}
+.compound-expand:focus-visible{outline-offset:-3px}
+.compound-image,.structure-empty{aspect-ratio:560/340}
+.expand-glyph{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:23px;height:23px;background:#f8fcf6;border:1px solid #cfdfce;border-radius:5px;font-size:18px;line-height:1}
+.drug-structure figcaption{padding:9px 7px}.drug-structure figcaption small{font-size:10px}
+.structure-dialog{width:min(900px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow:auto;padding:0;border:1px solid #b4cdb8;border-radius:16px;background:#f5faf3;color:var(--ink);box-shadow:0 20px 70px #081b1390}
+.structure-dialog::backdrop{background:#0a2723b5;backdrop-filter:blur(4px)}
+.structure-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 21px 15px;border-bottom:1px solid #d9e8d8}
+.structure-dialog-header h2{font-size:clamp(25px,4vw,41px);overflow-wrap:anywhere}.structure-dialog-header p{margin:5px 0 0;font-size:13px;color:var(--muted)}
+.structure-dialog-header button{background:#e9f3e5;border:1px solid #c9dec9;border-radius:8px;line-height:1;font-size:24px;min-width:36px;min-height:36px}
+.structure-dialog img{width:100%;height:auto;max-height:65dvh;object-fit:contain;padding:12px}
+@media(max-width:860px){.ranking-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:510px){.structure-grid{grid-template-columns:minmax(0,1fr)}.compound-expand{padding:3px 12px}.structure-dialog-header{padding:13px}}
