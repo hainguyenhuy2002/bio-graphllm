@@ -245,7 +245,7 @@ async function load(context, {save = true} = {}) {
   }
   state.rows = [];
   limit.textContent = "";
-  const message = cached ? "Preparing ranked combinations…" : "Loading rankings…";
+  const message = "In Processing ...";
   if (!cached) updateStatus("loading", "Loading scores");
   description.textContent = context.name;
   const loader = rankingLoader.content.cloneNode(true);
