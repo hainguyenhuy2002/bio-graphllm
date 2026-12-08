@@ -8,7 +8,7 @@ const contexts = [
 ];
 const byId = (id) => document.getElementById(id);
 const defaultContext = contexts[0];
-const state = {rows: [], index: -1, illustration: defaultContext.image};
+const state = {rows: [], index: -1, rankLimit: 10, illustration: defaultContext.image};
 const rankingCache = new Map();
 const pendingRankings = new Map();
 const selectors = byId("contexts");
@@ -17,8 +17,9 @@ const description = byId("results-note");
 const status = byId("model-status");
 const detail = byId("selected-pair");
 const limit = byId("rank-count");
+const rankOptions = document.querySelectorAll("[data-rank-limit]");
 const drugProfiles = byId("drug-profiles");
-const RANK_LIMIT = 15;
+const MAX_RANK_LIMIT = 15;
 const number = new Intl.NumberFormat("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
 const canonicalDrug = (name) => name.trim().toLowerCase() === "5-fu" ? "fluorouracil" : name.trim().toLowerCase();
 const identify = (...names) => names.map(canonicalDrug).sort().join("|");
@@ -155,7 +156,7 @@ function selectPair(context, index) {
   }
 }
 
-function showRows(context, rows) {
+function showRows(context, rows, selectedIndex) {
   state.rows = rows;
   if (!rows.length) {
     results.replaceChildren(element("p", "empty", "No scored combinations are available for this context."));
@@ -190,13 +191,14 @@ function showRows(context, rows) {
   });
   results.replaceChildren(group);
   results.scrollTop = 0;
-  selectPair(context, Math.max(0, firstPriority));
+  const activeIndex = rows[selectedIndex] ? selectedIndex : Math.max(0, firstPriority);
+  selectPair(context, activeIndex);
 }
 
 function fetchRankings(context) {
   const key = context.key;
   if (!pendingRankings.has(key)) {
-    const query = new URLSearchParams({cancer_type: key, top_k: RANK_LIMIT});
+    const query = new URLSearchParams({cancer_type: key, top_k: MAX_RANK_LIMIT});
     const pending = fetch("/api/rankings?" + query.toString()).then(async (response) => {
       if (!response.ok) throw new Error("Ranking service error");
       const rows = await response.json();
@@ -211,10 +213,11 @@ function fetchRankings(context) {
   return pendingRankings.get(key);
 }
 
-function renderRankings(context, rows) {
-  limit.textContent = rows.length < RANK_LIMIT ? rows.length + " available" : "Top " + RANK_LIMIT;
+function renderRankings(context, rows, selectedIndex) {
+  const visible = rows.slice(0, state.rankLimit);
+  limit.textContent = rows.length < state.rankLimit ? rows.length + " available" : "";
   description.textContent = context.name;
-  showRows(context, rows);
+  showRows(context, visible, selectedIndex);
   updateStatus("live", "Live scores");
   results.setAttribute("aria-busy", "false");
 }
@@ -276,6 +279,19 @@ for (const context of contexts) {
   button.addEventListener("click", () => { if (state.context !== context) load(context); });
   selectors.append(button);
 }
+for (const button of rankOptions) {
+  button.addEventListener("click", () => {
+    const nextLimit = Number(button.dataset.rankLimit);
+    if (state.rankLimit === nextLimit) return;
+    state.rankLimit = nextLimit;
+    for (const option of rankOptions) {
+      option.setAttribute("aria-pressed", String(option === button));
+    }
+    const rows = rankingCache.get(state.context.key);
+    if (rows) renderRankings(state.context, rows, state.index);
+  });
+}
+
 const parameters = new URLSearchParams(window.location.search);
 const initialContext = contexts.find((context) => context.key === parameters.get("cancer")) ?? defaultContext;
 load(initialContext, {save: false}).then(() => {

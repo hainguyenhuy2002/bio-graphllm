@@ -7,8 +7,9 @@
   <meta name="description" content="Explore ranked drug combinations across five cancer contexts in the DSPI research model.">
   <title>Synergy Atlas · Bio-GraphLLM</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/atlas.css?v=6">
-  <script type="module" src="/assets/atlas.js?v=8"></script>
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/atlas.css?v=7">
+  <script type="module" src="/assets/atlas.js?v=9"></script>
 </head>
 <body>
   <a class="skip" href="#explorer">Skip to the explorer</a>
@@ -42,9 +43,16 @@
         <section class="results panel" aria-labelledby="ranking-title">
           <div class="panel-header">
             <h2 id="ranking-title">Combination rankings</h2>
+            <div class="rank-options" role="group" aria-label="Number of ranked combinations">
+              <button type="button" data-rank-limit="5" aria-pressed="false">Top 5</button>
+              <button type="button" data-rank-limit="10" aria-pressed="true">Top 10</button>
+              <button type="button" data-rank-limit="15" aria-pressed="false">Top 15</button>
+            </div>
+          </div>
+          <div class="results-meta results-caption">
+            <span id="results-note">Liver cancer</span>
             <output class="limit" id="rank-count" aria-live="polite"></output>
           </div>
-          <p class="results-meta" id="results-note">Liver cancer</p>
           <div id="results-live" class="rank-scroll" role="region" tabindex="0" aria-label="Scrollable ranked drug combinations" aria-live="polite"><div class="loading"><span></span><span></span><span></span></div></div>
         </section>
         <aside class="context-column">
