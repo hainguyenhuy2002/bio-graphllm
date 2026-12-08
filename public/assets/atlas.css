@@ -55,9 +55,24 @@
 .rank-row.is-emphasized .bar b{background:#357957}
 .rank-row[aria-pressed=true]{box-shadow:inset 0 0 0 2px #286449}
 .structure-provenance{color:#496755}
-@media(min-width:861px){
-  .results{display:flex;flex-direction:column;min-width:0}
-  .rank-scroll{flex:1;contain:size;min-height:500px;max-height:none}
+.ranking-layout{
+  --inspector-height:clamp(350px,30vw,425px);
+  --profiles-height:290px;
+  --rankings-height:calc(var(--inspector-height) + var(--profiles-height) + 15px);
+}
+.results,.pair-panel,.context-panel{display:flex;flex-direction:column;min-width:0}
+.results{height:var(--rankings-height)}
+.pair-panel{height:var(--inspector-height)}
+.context-panel{height:var(--profiles-height)}
+.results > :not(.rank-scroll),.pair-panel > h2,.context-panel > h2{flex:none}
+.rank-scroll,.panel-scroll{flex:1;min-height:0;max-height:none;overflow:auto;scrollbar-gutter:stable}
+.panel-scroll{scrollbar-color:#5b8268 transparent;scrollbar-width:thin;padding-inline:2px 5px}
+.panel-scroll:focus-visible{outline:2px solid #48765d;outline-offset:1px;border-radius:5px}
+@media(max-width:860px){
+  .ranking-layout{--rankings-height:540px;--inspector-height:390px}
+}
+@media(max-width:510px){
+  .ranking-layout{--rankings-height:480px;--inspector-height:clamp(430px,142vw,570px)}
 }
 
 /* Ranking count controls */
@@ -71,7 +86,7 @@
 @media(max-width:630px){.rank-options button{min-height:36px;padding-inline:9px}}
 
 /* Cell scan while a cancer ranking opens */
-.rank-loading{display:grid;place-content:center;justify-items:center;gap:9px;min-height:clamp(216px,30vw,315px);padding:18px;color:#365f4e}
+.rank-loading{display:grid;place-content:center;justify-items:center;gap:9px;min-height:100%;padding:18px;color:#365f4e}
 .cell-scan{display:block;width:140px;height:auto}
 .cell-scan-orbit{transform-origin:80px 73px;animation:cell-scan-orbit 1.45s linear infinite}
 .cell-outline{transform-origin:80px 73px;animation:cell-scan-pulse 1.45s ease-in-out infinite}

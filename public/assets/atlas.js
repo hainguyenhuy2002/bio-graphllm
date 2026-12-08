@@ -154,6 +154,8 @@ function selectPair(context, index) {
   }
   detail.replaceChildren(score, structures);
   drugProfiles.replaceChildren(...summaries);
+  detail.scrollTop = 0;
+  drugProfiles.scrollTop = 0;
   if (!reduceMotion.matches) {
     detail.animate([{opacity: 0.58, transform: "translateY(3px)"}, {opacity: 1, transform: "none"}], {duration: 230, easing: "ease-out"});
   }

@@ -8,8 +8,8 @@
   <title>Synergy Atlas · Bio-GraphLLM</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/atlas.css?v=9">
-  <script type="module" src="/assets/atlas.js?v=12"></script>
+  <link rel="stylesheet" href="/assets/atlas.css?v=10">
+  <script type="module" src="/assets/atlas.js?v=13"></script>
 </head>
 <body>
   <a class="skip" href="#explorer">Skip to the explorer</a>
@@ -58,11 +58,11 @@
         <aside class="context-column">
           <section class="panel pair-panel" aria-labelledby="pair-title">
             <h2 id="pair-title">Pair Inspector</h2>
-            <div id="selected-pair" aria-live="polite"><p class="muted">Select a pair to inspect its molecular structures.</p></div>
+            <div id="selected-pair" class="panel-scroll" role="region" aria-labelledby="pair-title" tabindex="0" aria-live="polite"><p class="muted">Select a pair to inspect its molecular structures.</p></div>
           </section>
           <section class="context-panel" aria-labelledby="context-title">
             <h2 id="context-title">Drug Profiles</h2>
-            <div id="drug-profiles"><p class="muted">Select a pair to view the available drug information.</p></div>
+            <div id="drug-profiles" class="panel-scroll" role="region" aria-labelledby="context-title" tabindex="0"><p class="muted">Select a pair to view the available drug information.</p></div>
           </section>
         </aside>
       </div>
