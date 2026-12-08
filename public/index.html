@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2420">
+  <meta name="description" content="Explore ranked drug combinations across five cancer contexts in the DSPI research model.">
+  <title>Synergy Atlas · Bio-GraphLLM</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/atlas.css">
+  <script type="module" src="/assets/atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to the explorer</a>
+  <header class="topbar">
+    <div class="shell header-inner">
+      <a class="brand" href="/synergy-atlas/"><img src="/assets/mark.svg" width="36" height="36" alt=""><span>Synergy<span class="brand-accent">Atlas</span><small>BIO-GRAPHLLM</small></span></a>
+      <nav aria-label="Main navigation"><a class="nav-active" href="#explorer">Explorer</a><a href="#methodology">Methodology <span aria-hidden="true">↗</span></a></nav>
+      <div class="model-status" id="model-status" data-status="loading"><i></i><span>Connecting</span></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span> CANCER SYNERGY EXPLORER</p>
+          <h1 id="main-title">Drug pairs,<br><em>in context.</em></h1>
+          <p class="intro">An interactive atlas of predicted drug synergy across five cancer types. Explore the tissue context and compare pairs ranked by the DSPI model.</p>
+          <div class="hero-stats"><span><b>05</b> Cancer contexts</span><span><b>10</b> Pairs per view</span><span><b>Bliss</b> Score metric</span></div>
+        </div>
+        <figure class="specimen" id="specimen">
+          <div class="plate-info"><span>ANATOMY PLATE</span><span id="plate-index">05 / 05</span></div>
+          <div id="organ-stage" class="organ-stage"><img id="organ-image" class="organ-image" src="/assets/breast.svg" width="580" height="366" alt="Breast anatomy schematic"></div>
+          <figcaption><div><span class="fig-label">SELECTED CONTEXT</span><strong id="plate-name">Breast cancer</strong></div><span class="schematic">SVG SCHEMATIC</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="shell explorer" id="explorer" aria-labelledby="explorer-title">
+      <div class="section-line"><div><p class="eyebrow light">TISSUE ATLAS</p><h2 id="explorer-title">Choose a cancer type</h2></div><a class="subtle-link" href="#rankings">Jump to rankings <span aria-hidden="true">↓</span></a></div>
+      <div class="contexts" id="contexts" aria-label="Cancer type"></div>
+      <figure id="mobile-plate" class="mobile-plate"><img id="mobile-image" src="/assets/breast.svg" width="580" height="366" alt="Breast anatomy schematic"><figcaption id="mobile-name">Breast cancer</figcaption></figure>
+      <div class="ranking-layout" id="rankings">
+        <section class="results panel" aria-labelledby="ranking-title">
+          <div class="panel-header">
+            <div><p class="eyebrow light"><span class="signal"></span> PREDICTED BLISS</p><h2 id="ranking-title">Ranked combinations</h2></div>
+            <label class="limit">Results <select id="top-k" aria-label="Number of combinations"><option value="3">Top 3</option><option value="5">Top 5</option><option value="10" selected>Top 10</option></select></label>
+          </div>
+          <div class="results-key"><p class="results-meta" id="results-note">Loading breast cancer rankings…</p><span class="hospital-key" id="hospital-key" hidden><i></i> Hospital slide or regimen pair</span></div>
+          <div id="results-live" aria-live="polite"><div class="loading"><span></span><span></span><span></span></div></div>
+        </section>
+        <aside class="context-column">
+          <section class="panel pair-panel" aria-labelledby="pair-title">
+            <p class="eyebrow light">PAIR INSPECTOR</p><h2 id="pair-title">Selected pair</h2>
+            <div id="selected-pair" aria-live="polite"><p class="muted">Select a ranked pair to explore its score.</p></div>
+          </section>
+          <section class="context-panel" aria-labelledby="context-title">
+            <p class="eyebrow light">MODEL CONTEXT</p><h2 id="context-title">Breast cancer</h2>
+            <dl class="context-facts"><div><dt>PDO cases in source</dt><dd id="pdo-count">11</dd></div><div><dt>Model cell lines</dt><dd id="line-count">10</dd></div></dl>
+            <p id="context-note"></p>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section class="shell methodology" id="methodology" aria-labelledby="method-title">
+      <details>
+        <summary><span><span class="eyebrow light">METHODS &amp; DATA</span><strong id="method-title">How to read these rankings</strong></span><span class="expand-icon" aria-hidden="true">+</span></summary>
+        <div class="method-body">
+          <div><h3>The score</h3><p>Each predicted Bliss score averages both drug orders and the cell lines included for that pair. Results use the DSPI XGBoost ranking and are ordered from highest to lowest.</p></div>
+          <div><h3>The source</h3><p>PDO means patient-derived organoid. The hospital slide lists cases and regimens. Synthetic PDO-derived labels guided training. Colon regimens with four drugs contribute pairwise expansions.</p></div>
+          <div><h3>The context</h3><p>Gastric and biliary predictions use proxy cell lines. Illustrations are anatomy schematics. Results are intended for research exploration and do not establish treatment efficacy.</p></div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell"><span><b>Synergy Atlas</b> <span>·</span> Bio-GraphLLM</span><a href="#main-title">Back to top ↑</a></div></footer>
+</body>
+</html>
