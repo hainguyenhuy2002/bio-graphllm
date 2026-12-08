@@ -88,6 +88,8 @@
 /* Cell scan while a cancer ranking opens */
 .rank-loading{display:grid;place-content:center;justify-items:center;gap:9px;min-height:100%;padding:18px;color:#365f4e}
 .cell-scan{display:block;width:140px;height:auto}
+.panel-scroll .rank-loading{gap:6px;padding:8px}
+.panel-scroll .cell-scan{width:94px}
 .cell-scan-orbit{transform-origin:80px 73px;animation:cell-scan-orbit 1.45s linear infinite}
 .cell-outline{transform-origin:80px 73px;animation:cell-scan-pulse 1.45s ease-in-out infinite}
 .rank-loading-label{font-size:13px;font-weight:650}

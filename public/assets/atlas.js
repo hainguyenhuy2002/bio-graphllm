@@ -19,7 +19,8 @@ const detail = byId("selected-pair");
 const limit = byId("rank-count");
 const rankOptions = document.querySelectorAll("[data-rank-limit]");
 const drugProfiles = byId("drug-profiles");
-const rankingLoader = byId("ranking-loader");
+const panelLoader = byId("panel-loader");
+const loadingPanels = [results, detail, drugProfiles];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const MAX_RANK_LIMIT = 15;
 const SWITCH_DURATION_MS = 480;
@@ -218,14 +219,18 @@ function fetchRankings(context) {
   return pendingRankings.get(key);
 }
 
+function finishLoading() {
+  for (const panel of loadingPanels) panel.setAttribute("aria-busy", "false");
+  selectors.removeAttribute("data-switching");
+}
+
 function renderRankings(context, rows, selectedIndex) {
   const visible = rows.slice(0, state.rankLimit);
   limit.textContent = rows.length < state.rankLimit ? rows.length + " available" : "";
   description.textContent = context.name;
   showRows(context, visible, selectedIndex);
   updateStatus("live", "Live scores");
-  results.setAttribute("aria-busy", "false");
-  selectors.removeAttribute("data-switching");
+  finishLoading();
 }
 
 async function load(context, {save = true} = {}) {
@@ -247,17 +252,14 @@ async function load(context, {save = true} = {}) {
   }
   state.rows = [];
   limit.textContent = "";
-  const message = "In Processing ...";
   if (!cached) updateStatus("loading", "Loading scores");
   description.textContent = context.name;
-  const loader = rankingLoader.content.cloneNode(true);
-  loader.querySelector(".rank-loading-label").textContent = message;
-  results.setAttribute("aria-busy", "true");
   selectors.setAttribute("data-switching", "");
-  results.replaceChildren(loader);
-  results.scrollTop = 0;
-  detail.replaceChildren(element("p", "muted", message));
-  drugProfiles.replaceChildren(element("p", "muted", message));
+  for (const panel of loadingPanels) {
+    panel.setAttribute("aria-busy", "true");
+    panel.replaceChildren(panelLoader.content.cloneNode(true));
+    panel.scrollTop = 0;
+  }
   try {
     const transition = animateSwitch && new Promise((resolve) => window.setTimeout(resolve, SWITCH_DURATION_MS));
     const [rows] = await Promise.all([cached ?? fetchRankings(context), transition]);
@@ -272,8 +274,7 @@ async function load(context, {save = true} = {}) {
     results.replaceChildren(element("p","empty","The ranking service is temporarily unavailable."), retry);
     detail.replaceChildren(element("p","muted","Pair details unavailable."));
     drugProfiles.replaceChildren(element("p","muted","Drug profiles unavailable."));
-    results.setAttribute("aria-busy", "false");
-    selectors.removeAttribute("data-switching");
+    finishLoading();
   }
 }
 
