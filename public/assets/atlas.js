@@ -1,4 +1,4 @@
-import { profiles } from "./drug-profiles.js?v=6";
+import { profiles } from "./drug-profiles.js?v=7";
 const contexts = [
   {key:"liver_cancer", name:"Liver cancer", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
   {key:"gastric_cancer", name:"Gastric cancer", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
@@ -106,7 +106,7 @@ function selectPair(context, index) {
     const figure = element("figure", "drug-structure");
     if (drug?.figure) {
       const image = element("img", "compound-image");
-      const source = "/assets/molecules/" + drug.figure + ".svg?v=6";
+      const source = "/assets/molecules/" + drug.figure + ".svg?v=7";
       image.src = source;
       image.alt = "";
       image.width = 560;

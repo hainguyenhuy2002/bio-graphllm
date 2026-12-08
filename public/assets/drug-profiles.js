@@ -289,3 +289,228 @@ Object.assign(profiles["trastuzumab rezetecan"], {
   source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200682/",
   sourceName: "SHR-A1811 structure study",
 });
+
+// Structure assets for the live top-ten pairs.
+const structures = {
+  "sorafenib": {
+    "figure": "sorafenib",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/216239",
+    "sourceName": "PubChem"
+  },
+  "tti-101": {
+    "figure": "tti-101",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/1324494",
+    "sourceName": "PubChem"
+  },
+  "navitoclax": {
+    "figure": "navitoclax",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/24978538",
+    "sourceName": "PubChem",
+    "aliasOf": "abt-263 (navitoclax)"
+  },
+  "abt-263 (navitoclax)": {
+    "figure": "navitoclax",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/24978538",
+    "sourceName": "PubChem",
+    "aliasOf": "abt-263 (navitoclax)"
+  },
+  "2-deoxy-d-glucose": {
+    "figure": "2-deoxy-d-glucose",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/108223",
+    "sourceName": "PubChem",
+    "type": "Glucose analogue",
+    "desc": "2-Deoxy-D-glucose is a deoxygenated glucose analogue. The structure shows the form recorded by PubChem."
+  },
+  "metformin": {
+    "figure": "metformin",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/4091",
+    "sourceName": "PubChem",
+    "type": "Biguanide",
+    "desc": "Small molecule from the biguanide class."
+  },
+  "sildenafil": {
+    "figure": "sildenafil",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135398744",
+    "sourceName": "PubChem",
+    "type": "Phosphodiesterase inhibitor",
+    "desc": "Small molecule that inhibits phosphodiesterase type 5 (PDE5)."
+  },
+  "sunitinib malate": {
+    "figure": "sunitinib-malate",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/6456015",
+    "sourceName": "PubChem"
+  },
+  "apilimod": {
+    "figure": "apilimod",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10173277",
+    "sourceName": "PubChem"
+  },
+  "piperacetazine": {
+    "figure": "piperacetazine",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/19675",
+    "sourceName": "PubChem"
+  },
+  "omacetaxine mepesuccinate": {
+    "figure": "omacetaxine-mepesuccinate",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/285033",
+    "sourceName": "PubChem"
+  },
+  "sertraline hydrochloride": {
+    "figure": "sertraline-hydrochloride",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/63009",
+    "sourceName": "PubChem"
+  },
+  "amodiaquin dihydrochloride dihydrate": {
+    "figure": "amodiaquin-dihydrochloride-dihydrate",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/64646",
+    "sourceName": "PubChem"
+  },
+  "colchicine": {
+    "figure": "colchicine",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/6167",
+    "sourceName": "PubChem"
+  },
+  "toremifene citrate": {
+    "figure": "toremifene-citrate",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/3005572",
+    "sourceName": "PubChem"
+  },
+  "5-fu": {
+    "figure": "fluorouracil",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/3385",
+    "sourceName": "PubChem"
+  },
+  "fluorouracil": {
+    "figure": "fluorouracil",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/3385",
+    "sourceName": "PubChem"
+  },
+  "bortezomib": {
+    "figure": "bortezomib",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/387447",
+    "sourceName": "PubChem"
+  },
+  "oxaliplatin": {
+    "figure": "oxaliplatin",
+    "caption": "2D coordination structure",
+    "source": "https://go.drugbank.com/drugs/DB00526",
+    "sourceName": "DrugBank"
+  },
+  "erlotinib hydrochloride": {
+    "figure": "erlotinib-hydrochloride",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/176871",
+    "sourceName": "PubChem"
+  },
+  "ixabepilone": {
+    "figure": "ixabepilone",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/6445540",
+    "sourceName": "PubChem"
+  },
+  "mercaptopurine": {
+    "figure": "mercaptopurine",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/667490",
+    "sourceName": "PubChem"
+  },
+  "dasatinib": {
+    "figure": "dasatinib",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/3062316",
+    "sourceName": "PubChem"
+  },
+  "emcyt (pharmacia)": {
+    "figure": "emcyt",
+    "caption": "Disodium estramustine phosphate monohydrate",
+    "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9b01bc6-95ac-46f9-befa-d845a74d53c1",
+    "sourceName": "DailyMed"
+  },
+  "leucovorin": {
+    "figure": "leucovorin",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135403648",
+    "sourceName": "PubChem"
+  },
+  "cucurbitacin i": {
+    "figure": "cucurbitacin-i",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5281321",
+    "sourceName": "PubChem"
+  },
+  "carfilzomib (pr-171)": {
+    "figure": "carfilzomib",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/11556711",
+    "sourceName": "PubChem"
+  },
+  "bardoxolone methyl": {
+    "figure": "bardoxolone-methyl",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/400769",
+    "sourceName": "PubChem"
+  },
+  "lll-12": {
+    "figure": "lll-12",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/46911017",
+    "sourceName": "PubChem"
+  },
+  "plicamycin": {
+    "figure": "plicamycin",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/163659",
+    "sourceName": "PubChem"
+  },
+  "vismodegib": {
+    "figure": "vismodegib",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/24776445",
+    "sourceName": "PubChem"
+  },
+  "docetaxel": {
+    "figure": "docetaxel",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/148124",
+    "sourceName": "PubChem"
+  },
+  "tamoxifen citrate": {
+    "figure": "tamoxifen-citrate",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/2733525",
+    "sourceName": "PubChem"
+  },
+  "temozolomide": {
+    "figure": "temozolomide",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5394",
+    "sourceName": "PubChem"
+  },
+  "mk-4827": {
+    "figure": "niraparib",
+    "caption": "2D chemical structure",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/24958200",
+    "sourceName": "PubChem"
+  }
+};
+for (const [alias, {aliasOf, ...structure}] of Object.entries(structures)) {
+  profiles[alias] = {...profiles[aliasOf ?? alias], ...structure};
+}
