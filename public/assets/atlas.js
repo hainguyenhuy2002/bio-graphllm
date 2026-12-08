@@ -1,4 +1,4 @@
-import { profiles } from "./drug-profiles.js?v=5";
+import { profiles } from "./drug-profiles.js?v=6";
 const contexts = [
   {key:"liver_cancer", name:"Liver cancer", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
   {key:"gastric_cancer", name:"Gastric cancer", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
@@ -84,7 +84,6 @@ function openStructure(name, drug, source) {
   const dialog = byId("structure-dialog");
   const image = byId("structure-image");
   byId("structure-title").textContent = name;
-  byId("structure-caption").textContent = drug.caption;
   image.src = source;
   image.alt = drug.caption + " for " + name;
   dialog.showModal();
@@ -107,7 +106,7 @@ function selectPair(context, index) {
     const figure = element("figure", "drug-structure");
     if (drug?.figure) {
       const image = element("img", "compound-image");
-      const source = "/assets/molecules/" + drug.figure + ".svg?v=5";
+      const source = "/assets/molecules/" + drug.figure + ".svg?v=6";
       image.src = source;
       image.alt = "";
       image.width = 560;
@@ -125,13 +124,15 @@ function selectPair(context, index) {
     }
     const caption = element("figcaption");
     caption.append(element("strong", "", name));
-    if (drug?.figure) caption.append(element("small", "", drug.caption));
     figure.append(caption);
     structures.append(figure);
     const profile = element("article", "drug-profile");
     profile.append(element("h3", "", name));
     if (drug) {
       profile.append(element("div", "drug-class", drug.type), element("p", "", drug.desc));
+      if (drug.figure && drug.caption !== "2D chemical structure") {
+        profile.append(element("p", "structure-provenance", drug.caption));
+      }
       if (drug.source) {
         const link = element("a", "source-link", drug.sourceName + " ↗");
         link.href = drug.source;

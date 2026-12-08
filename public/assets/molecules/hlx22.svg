@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" viewBox="0 0 560 340" role="img" aria-labelledby="title desc"><title id="title">HLX22 binding to HER2 domain IV</title><desc id="desc">Schematic of the four extracellular HER2 domains and an HLX22 antibody. The dotted line denotes reported domain IV binding, not an atomic binding pose.</desc><g fill="#e5f0e7" stroke="#46725d" stroke-width="2.8"><path d="M175 53q-25 13-15 35 9 20 37 10 26-10 18-32-6-20-40-13Z"/><path d="M180 105q-17 16-7 33 10 15 25 7 22-12 16-37-11-10-34-3Z"/><path d="M179 154q-25 9-21 30 4 23 34 24 28-1 31-22 5-28-44-32Z"/><path d="M181 215q-16 12-13 30 4 20 24 20 25-4 23-29-3-20-34-21Z" fill="#b6d6ba" stroke="#346b53"/></g><path d="M188 99v7m0 42v7m0 53v8m2 50v25" stroke="#46725d" stroke-width="2.5"/><path d="M102 290h344m-344 8h344" stroke="#a0bca9" stroke-width="2"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M302 238l39-41 40 39m-41-39v-58" stroke="#195b4c" stroke-width="8"/><path d="M292 231l29-29m29 2 29 26" stroke="#78a38d" stroke-width="4"/><path d="M213 237h75" stroke="#396e58" stroke-width="2" stroke-dasharray="5 5"/></g><text x="123" y="82" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="15">I</text><text x="123" y="126" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="15">II</text><text x="123" y="185" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="15">III</text><text x="123" y="243" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="15">IV</text><text x="344" y="114" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="15">HLX22</text><text x="187" y="34" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="15">HER2</text><text x="280" y="325" text-anchor="middle" fill="#365a4c" font-family="system-ui,sans-serif" font-size="12">Domain-level binding schematic · not to scale</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" viewBox="0 0 560 340" role="img" aria-labelledby="title desc"><title id="title">HLX22 IgG1 architecture</title><desc id="desc">Schematic of IgG1 heavy and light chains. The geometry is illustrative.</desc>
+    <g transform="translate(76.5 -2) scale(1 1.05)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#202923" stroke-width="3.5">
+        <path d="M111 52c-16-3-22 7-17 20l38 48 31 31c7 8 11 17 11 27v97q0 15 13 15t13-15v-99c0-20-7-35-20-48l-48-58q-9-13-21-18Z"/>
+        <path d="M111 52c-16-3-22 7-17 20l38 48 31 31c7 8 11 17 11 27v97q0 15 13 15t13-15v-99c0-20-7-35-20-48l-48-58q-9-13-21-18Z" transform="translate(407 0) scale(-1 1)"/>
+        <path d="M172 140q12-8 23-4m17 0q11-4 23 4M175 222h24m8 0h24"/>
+      </g>
+      <g stroke="#505d94" stroke-width="3.1">
+        <path d="M92 97q-13-10-18-2t2 19l42 48q9 11 19 5t3-17L99 105Z"/>
+        <path d="M92 97q-13-10-18-2t2 19l42 48q9 11 19 5t3-17L99 105Z" transform="translate(407 0) scale(-1 1)"/>
+      </g>
+      <g stroke="#9b7908" stroke-width="2.6">
+        <path d="M134 140l17-12m122 12-17-12m-44 52h11m-11 13h11"/>
+      </g>
+    </g></svg>

@@ -7,8 +7,8 @@
   <meta name="description" content="Explore ranked drug combinations across five cancer contexts in the DSPI research model.">
   <title>Synergy Atlas · Bio-GraphLLM</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/atlas.css?v=5">
-  <script type="module" src="/assets/atlas.js?v=5"></script>
+  <link rel="stylesheet" href="/assets/atlas.css?v=6">
+  <script type="module" src="/assets/atlas.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#explorer">Skip to the explorer</a>
@@ -41,7 +41,7 @@
       <div class="ranking-layout" id="rankings">
         <section class="results panel" aria-labelledby="ranking-title">
           <div class="panel-header">
-            <div><p class="eyebrow light"><span class="signal"></span> DSPI MODEL PREDICTIONS</p><h2 id="ranking-title">Combination rankings</h2></div>
+            <h2 id="ranking-title">Combination rankings</h2>
             <output class="limit" id="rank-count" aria-live="polite"></output>
           </div>
           <p class="results-meta" id="results-note">Breast cancer</p>
@@ -61,7 +61,7 @@
     </section>
   </main>
   <dialog id="structure-dialog" class="structure-dialog" aria-labelledby="structure-title">
-    <div class="structure-dialog-header"><div><h2 id="structure-title"></h2><p id="structure-caption"></p></div>
+    <div class="structure-dialog-header"><h2 id="structure-title"></h2>
     <form method="dialog"><button type="submit" id="close-structure" aria-label="Close structure view">×</button></form></div>
     <img id="structure-image" width="560" height="340" alt="">
   </dialog>
