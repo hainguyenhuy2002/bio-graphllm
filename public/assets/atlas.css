@@ -95,3 +95,47 @@
 @keyframes cell-scan-orbit{to{transform:rotate(360deg)}}
 @keyframes cell-scan-pulse{50%{transform:scale(1.045)}}
 @keyframes context-scan{50%{box-shadow:0 0 0 4px #55946e36}}
+
+/* Leave room for the complete explorer in shorter desktop browser windows. */
+@media(min-width:861px) and (max-height:950px){
+  .shell{width:min(1280px,calc(100% - 64px))}
+  .header-inner{height:52px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(215px,26%);height:145px;gap:24px;padding-block:8px}
+  .hero-copy{padding:0}
+  .hero .eyebrow{margin-bottom:5px}
+  .hero h1{font-size:clamp(32px,3.3vw,44px);line-height:.99;margin-bottom:5px}
+  .intro{font-size:clamp(12px,1vw,14px);max-width:none;line-height:1.35}
+  .hero .specimen{border-radius:13px}
+  .plate-info{padding:3px 9px}
+  .organ-stage{width:100%;height:73px}
+  .organ-stage .organ-image{object-fit:contain}
+  .specimen figcaption{min-height:31px;padding:4px 9px}
+  .specimen strong{font-size:14px;margin-top:0}
+  .specimen .fig-label{display:none}
+  .explorer{padding-block:12px 10px}
+  .section-line{margin-bottom:7px}
+  .section-line .eyebrow{margin-bottom:3px}
+  .section-line h2{font-size:23px}
+  .contexts{gap:8px;margin-bottom:9px}
+  .context-button{gap:8px;min-height:44px;padding:5px 9px;border-radius:10px}
+  .context-button img{width:36px;height:28px}
+  .ranking-layout{
+    --rankings-height:max(325px,calc(100dvh - 320px));
+    --inspector-height:calc(var(--rankings-height) * .56);
+    --profiles-height:calc(var(--rankings-height) - var(--inspector-height) - 10px);
+    gap:12px;
+  }
+  .context-column{gap:10px}
+  .results,.pair-panel,.context-panel{min-height:0;padding:12px 14px}
+  .panel-header h2,.pair-panel h2,.context-panel h2{font-size:20px}
+  .rank-options button{min-height:28px;padding-block:3px}
+  .results-meta{margin:5px 0}
+  .table-head{padding-block:5px}
+  .rank-row{min-height:39px;padding-block:6px}
+  .pair-score{margin:7px 0 6px}
+  .pair-score b{font-size:25px}
+  .structure-grid{gap:8px}
+  .compound-image,.structure-empty{height:clamp(55px,calc(var(--inspector-height) - 129px),190px)}
+  .drug-structure figcaption{padding:4px}
+  .drug-profile{padding-block:7px}
+}
