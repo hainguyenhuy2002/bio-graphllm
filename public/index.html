@@ -8,7 +8,7 @@
   <title>Synergy Atlas · Bio-GraphLLM</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/atlas.css?v=6">
-  <script type="module" src="/assets/atlas.js?v=7"></script>
+  <script type="module" src="/assets/atlas.js?v=8"></script>
 </head>
 <body>
   <a class="skip" href="#explorer">Skip to the explorer</a>
@@ -28,23 +28,23 @@
           <p class="intro">Compare drug pairs by predicted synergy and inspect the molecular properties of each compound.</p>
         </div>
         <figure class="specimen" id="specimen">
-          <div class="plate-info"><span>TUMOR ANATOMY</span><span id="plate-index">05 / 05</span></div>
-          <div id="organ-stage" class="organ-stage"><img id="organ-image" class="organ-image" src="/assets/breast.svg?v=2" width="580" height="366" alt="Breast anatomy schematic"></div>
-          <figcaption><div><span class="fig-label">SELECTED CONTEXT</span><strong id="plate-name">Breast cancer</strong></div><span class="focus-key"><i></i>Illustrative tumor focus</span></figcaption>
+          <div class="plate-info"><span>TUMOR ANATOMY</span><span id="plate-index">01 / 05</span></div>
+          <div id="organ-stage" class="organ-stage"><img id="organ-image" class="organ-image" src="/assets/liver.svg?v=2" width="580" height="366" alt="Liver anatomy schematic"></div>
+          <figcaption><div><span class="fig-label">SELECTED CONTEXT</span><strong id="plate-name">Liver cancer</strong></div><span class="focus-key"><i></i>Illustrative tumor focus</span></figcaption>
         </figure>
       </div>
     </section>
     <section class="shell explorer" id="explorer" aria-labelledby="explorer-title">
       <div class="section-line"><div><p class="eyebrow light">TISSUE SELECTION</p><h2 id="explorer-title">Select a cancer type</h2></div><a class="subtle-link" href="#rankings">Jump to rankings <span aria-hidden="true">↓</span></a></div>
       <div class="contexts" id="contexts" aria-label="Cancer type"></div>
-      <figure id="mobile-plate" class="mobile-plate"><img id="mobile-image" src="/assets/breast.svg" width="580" height="366" alt="Breast anatomy schematic"><figcaption id="mobile-name">Breast cancer</figcaption></figure>
+      <figure id="mobile-plate" class="mobile-plate"><img id="mobile-image" src="/assets/liver.svg?v=2" width="580" height="366" alt="Liver anatomy schematic"><figcaption id="mobile-name">Liver cancer</figcaption></figure>
       <div class="ranking-layout" id="rankings">
         <section class="results panel" aria-labelledby="ranking-title">
           <div class="panel-header">
             <h2 id="ranking-title">Combination rankings</h2>
             <output class="limit" id="rank-count" aria-live="polite"></output>
           </div>
-          <p class="results-meta" id="results-note">Breast cancer</p>
+          <p class="results-meta" id="results-note">Liver cancer</p>
           <div id="results-live" class="rank-scroll" role="region" tabindex="0" aria-label="Scrollable ranked drug combinations" aria-live="polite"><div class="loading"><span></span><span></span><span></span></div></div>
         </section>
         <aside class="context-column">
