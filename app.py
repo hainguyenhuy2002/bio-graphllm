@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from fastapi.staticfiles import StaticFiles
 
 PUBLIC = Path(__file__).resolve().with_name("public")
-UPSTREAM = os.environ.get("DSPI_UPSTREAM", "http://127.0.0.1:8080").rstrip("/")
+UPSTREAM = os.environ.get("DSPI_UPSTREAM", "").strip().rstrip("/")
 TYPES = {"liver_cancer", "gastric_cancer", "colon_cancer", "biliary_tract_cancer", "breast_cancer"}
 HOP_HEADERS = {"connection", "keep-alive", "transfer-encoding", "upgrade", "proxy-connection",
                "te", "trailer", "host", "content-length", "proxy-authenticate", "proxy-authorization"}
@@ -18,6 +18,8 @@ HOP_HEADERS = {"connection", "keep-alive", "transfer-encoding", "upgrade", "prox
 
 @asynccontextmanager
 async def lifespan(app):
+    if not UPSTREAM:
+        raise RuntimeError("Set DSPI_UPSTREAM in .env and start the website with bash start.sh")
     async with httpx.AsyncClient(timeout=httpx.Timeout(120, connect=5), trust_env=False) as client:
         app.state.upstream = client
         yield
