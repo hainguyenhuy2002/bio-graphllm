@@ -66,9 +66,9 @@
 .structure-provenance{color:#496755}
 .ranking-layout{
   --detail-gap:15px;
-  --inspector-height:clamp(350px,30vw,425px);
-  --profiles-height:354px;
-  --rankings-height:calc(var(--inspector-height) + var(--profiles-height) + var(--detail-gap));
+  --rankings-height:calc(clamp(350px,30vw,425px) + 354px + var(--detail-gap));
+  --profiles-height:290px;
+  --inspector-height:calc(var(--rankings-height) - var(--profiles-height) - var(--detail-gap));
 }
 .context-column{gap:var(--detail-gap)}
 .results,.pair-panel,.context-panel{display:flex;flex-direction:column;min-width:0}
@@ -80,7 +80,7 @@
 .panel-scroll{padding-inline:2px 5px}
 .panel-scroll:focus-visible{outline:2px solid #48765d;outline-offset:1px;border-radius:5px}
 @media(max-width:860px){
-  .ranking-layout{--rankings-height:540px;--inspector-height:390px}
+  .ranking-layout{--rankings-height:540px;--inspector-height:390px;--profiles-height:354px}
 }
 @media(max-width:510px){
   .ranking-layout{--rankings-height:480px;--inspector-height:clamp(430px,142vw,570px)}
@@ -113,7 +113,7 @@
 @media(min-width:861px) and (max-height:950px){
   .ranking-layout{
     --rankings-height:max(440px,calc(100dvh - 147px));
-    --inspector-height:calc(var(--rankings-height) * .44);
+    --inspector-height:calc(var(--rankings-height) * .52);
     --profiles-height:calc(var(--rankings-height) - var(--inspector-height) - var(--detail-gap));
   }
 }
