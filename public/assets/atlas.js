@@ -1,5 +1,5 @@
 import { drugLabel } from "./drug-names.js?v=1";
-import { profiles } from "./drug-profiles.js?v=7";
+import { profiles } from "./drug-profiles.js?v=8";
 const contexts = [
   {key:"liver_cancer", name:"肝癌", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
   {key:"gastric_cancer", name:"胃癌", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
@@ -67,10 +67,11 @@ function showContext(context) {
   }
 }
 
-function openStructure(name, source) {
+function openStructure(name, source, caption) {
   const dialog = byId("structure-dialog");
   const image = byId("structure-image");
   byId("structure-title").textContent = name;
+  byId("structure-caption").textContent = caption;
   image.src = source;
   image.alt = name + "结构图";
   dialog.showModal();
@@ -105,22 +106,22 @@ function selectPair(context, index) {
       const icon = element("span", "expand-glyph", "⤢");
       icon.setAttribute("aria-hidden", "true");
       expand.append(image, icon);
-      expand.addEventListener("click", () => openStructure(label, source));
+      expand.addEventListener("click", () => openStructure(label, source, drug.caption));
       figure.append(expand);
     } else {
       figure.append(element("div", "structure-empty", "暂无结构图"));
     }
     const caption = element("figcaption");
     caption.append(element("strong", "", label));
+    if (drug?.figure && drug.caption !== "2D chemical structure") {
+      caption.append(element("small", "structure-provenance", drug.caption));
+    }
     figure.append(caption);
     structures.append(figure);
     const profile = element("article", "drug-profile");
     profile.append(element("h3", "", label));
     if (drug) {
-      profile.append(element("div", "drug-class", drug.type), element("p", "", drug.desc));
-      if (drug.figure && drug.caption !== "2D chemical structure") {
-        profile.append(element("p", "structure-provenance", drug.caption));
-      }
+      profile.append(element("p", "profile-description", drug.desc));
       if (drug.source) {
         const link = element("a", "source-link", drug.sourceName + " ↗");
         link.href = drug.source;
