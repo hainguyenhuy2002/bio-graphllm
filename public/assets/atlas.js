@@ -150,7 +150,7 @@ function showRows(context, rows, selectedIndex) {
     drugProfiles.replaceChildren(element("p", "muted", "选择一个组合以查看药物简介。"));
     return;
   }
-  const group = element("div", rows.length === 10 ? "rank-table rank-table--ten" : "rank-table");
+  const group = element("div", "rank-table");
   const header = element("div", "table-head");
   header.setAttribute("aria-hidden","true");
   header.append(element("span", "", "排名"), element("span", "", "药物组合"), element("span", "", "协同评分"));
