@@ -1,14 +1,15 @@
+import { drugLabel } from "./drug-names.js?v=1";
 import { profiles } from "./drug-profiles.js?v=7";
 const contexts = [
-  {key:"liver_cancer", name:"Liver cancer", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
-  {key:"gastric_cancer", name:"Gastric cancer", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
-  {key:"colon_cancer", name:"Colon cancer", image:"colon", regimens:[["Oxaliplatin","Leucovorin","Fluorouracil","Bortezomib"],["Oxaliplatin","Leucovorin","Fluorouracil","Cucurbitacin I"]]},
-  {key:"biliary_tract_cancer", name:"Biliary tract cancer", image:"biliary", pairs:[["Pertuzumab","HLX22"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"],["Pertuzumab","Trastuzumab rezetecan"]]},
-  {key:"breast_cancer", name:"Breast cancer", image:"breast", pairs:[["Trastuzumab rezetecan","HLX22"],["Pertuzumab","Trastuzumab rezetecan"],["Pertuzumab","HLX22"]]},
+  {key:"liver_cancer", name:"肝癌", image:"liver", pairs:[["Sorafenib","TTI-101"]]},
+  {key:"gastric_cancer", name:"胃癌", image:"gastric", pairs:[["HLX22","Pertuzumab"],["Trastuzumab rezetecan","Pertuzumab"],["Trastuzumab deruxtecan","Pertuzumab"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"]]},
+  {key:"colon_cancer", name:"结肠癌", image:"colon", regimens:[["Oxaliplatin","Leucovorin","Fluorouracil","Bortezomib"],["Oxaliplatin","Leucovorin","Fluorouracil","Cucurbitacin I"]]},
+  {key:"biliary_tract_cancer", name:"胆道癌", image:"biliary", pairs:[["Pertuzumab","HLX22"],["HLX22","Trastuzumab rezetecan"],["HLX22","Trastuzumab deruxtecan"],["Pertuzumab","Trastuzumab rezetecan"]]},
+  {key:"breast_cancer", name:"乳腺癌", image:"breast", pairs:[["Trastuzumab rezetecan","HLX22"],["Pertuzumab","Trastuzumab rezetecan"],["Pertuzumab","HLX22"]]},
 ];
 const byId = (id) => document.getElementById(id);
 const defaultContext = contexts[0];
-const state = {rows: [], index: -1, rankLimit: 10, illustration: defaultContext.image};
+const state = {rows: [], index: -1, rankLimit: 10};
 const rankingCache = new Map();
 const pendingRankings = new Map();
 const selectors = byId("contexts");
@@ -51,33 +52,11 @@ function updateStatus(value, text) {
 }
 
 function showContext(context) {
-  if (state.illustration !== context.image) {
-    state.illustration = context.image;
-    const stage = byId("organ-stage");
-    const revision = Symbol(context.image);
-    state.plateRevision = revision;
-    const image = element("img", "organ-image");
-    image.width = 580;
-    image.height = 366;
-    image.src = "/assets/" + context.image + ".svg?v=2";
-    image.alt = "Anatomy schematic for " + context.name.toLowerCase();
-    image.decode().catch(() => {}).then(() => {
-      if (state.plateRevision !== revision) return;
-      stage.querySelectorAll(".organ-image:not(:last-child)").forEach((old) => old.remove());
-      const previous = stage.lastElementChild;
-      previous.setAttribute("aria-hidden", "true");
-      image.classList.add("reveal");
-      stage.append(image);
-      window.setTimeout(() => previous.remove(), 440);
-    });
-  }
-  byId("plate-index").textContent = String(contexts.indexOf(context)+1).padStart(2,"0") + " / 05";
-  byId("plate-name").textContent = context.name;
   const mobileImage = byId("mobile-image");
   const mobileSource = "/assets/" + context.image + ".svg?v=2";
   if (mobileImage.getAttribute("src") !== mobileSource) {
     mobileImage.src = mobileSource;
-    mobileImage.alt = "Anatomy schematic for " + context.name.toLowerCase();
+    mobileImage.alt = context.name + "示意图";
     if (window.matchMedia("(max-width: 630px) and (prefers-reduced-motion: no-preference)").matches) {
       mobileImage.animate([{opacity: .35}, {opacity: 1}], {duration: 250, easing: "ease-out"});
     }
@@ -88,12 +67,12 @@ function showContext(context) {
   }
 }
 
-function openStructure(name, drug, source) {
+function openStructure(name, source) {
   const dialog = byId("structure-dialog");
   const image = byId("structure-image");
   byId("structure-title").textContent = name;
   image.src = source;
-  image.alt = drug.caption + " for " + name;
+  image.alt = name + "结构图";
   dialog.showModal();
   byId("close-structure").focus();
 }
@@ -106,10 +85,11 @@ function selectPair(context, index) {
     button.setAttribute("aria-pressed", String(Number(button.dataset.pair) === index));
   }
   const score = element("div", "pair-score");
-  score.append(element("b", "", number.format(row.synergy_score)), element("span", "", "Predicted synergy score"));
+  score.append(element("b", "", number.format(row.synergy_score)), element("span", "", "预测协同评分"));
   const structures = element("div", "structure-grid");
   const summaries = [];
   for (const name of [row.drug1, row.drug2]) {
+    const label = drugLabel(name, name === row.drug1 ? row.drug2 : row.drug1, context.key);
     const drug = profiles[name.trim().toLowerCase()];
     const figure = element("figure", "drug-structure");
     if (drug?.figure) {
@@ -121,21 +101,21 @@ function selectPair(context, index) {
       image.height = 340;
       const expand = element("button", "compound-expand");
       expand.type = "button";
-      expand.setAttribute("aria-label", "Enlarge " + name + " structure");
+      expand.setAttribute("aria-label", "放大" + label + "结构图");
       const icon = element("span", "expand-glyph", "⤢");
       icon.setAttribute("aria-hidden", "true");
       expand.append(image, icon);
-      expand.addEventListener("click", () => openStructure(name, drug, source));
+      expand.addEventListener("click", () => openStructure(label, source));
       figure.append(expand);
     } else {
-      figure.append(element("div", "structure-empty", "Structure unavailable"));
+      figure.append(element("div", "structure-empty", "暂无结构图"));
     }
     const caption = element("figcaption");
-    caption.append(element("strong", "", name));
+    caption.append(element("strong", "", label));
     figure.append(caption);
     structures.append(figure);
     const profile = element("article", "drug-profile");
-    profile.append(element("h3", "", name));
+    profile.append(element("h3", "", label));
     if (drug) {
       profile.append(element("div", "drug-class", drug.type), element("p", "", drug.desc));
       if (drug.figure && drug.caption !== "2D chemical structure") {
@@ -149,7 +129,7 @@ function selectPair(context, index) {
         profile.append(link);
       }
     } else {
-      profile.append(element("p", "", "A curated molecular profile is currently unavailable."));
+      profile.append(element("p", "", "暂无药物简介。"));
     }
     summaries.push(profile);
   }
@@ -165,16 +145,16 @@ function selectPair(context, index) {
 function showRows(context, rows, selectedIndex) {
   state.rows = rows;
   if (!rows.length) {
-    results.replaceChildren(element("p", "empty", "No scored combinations are available for this context."));
-    detail.replaceChildren(element("p", "muted", "Select a pair to inspect its molecular structures."));
-    drugProfiles.replaceChildren(element("p", "muted", "Select a pair to view the available drug information."));
+    results.replaceChildren(element("p", "empty", "该癌种暂无已评分组合。"));
+    detail.replaceChildren(element("p", "muted", "选择一个组合以查看分子结构。"));
+    drugProfiles.replaceChildren(element("p", "muted", "选择一个组合以查看药物简介。"));
     return;
   }
   const topScore = Math.max(1, ...rows.map((row) => row.synergy_score));
   const group = element("div", "rank-table");
   const header = element("div", "table-head");
   header.setAttribute("aria-hidden","true");
-  header.append(element("span", "", "#"), element("span", "", "Drug combination"), element("span", "", "Synergy score"));
+  header.append(element("span", "", "#"), element("span", "", "药物组合"), element("span", "", "协同评分"));
   group.append(header);
   const firstPriority = rows.findIndex((row) => isEmphasized(context, row));
   rows.forEach((row, index) => {
@@ -184,7 +164,7 @@ function showRows(context, rows, selectedIndex) {
     item.dataset.pair = index;
     item.setAttribute("aria-pressed", "false");
     const names = element("span", "drug-names");
-    names.append(element("span", "", row.drug1), element("span", "plus", "+"), element("span", "", row.drug2));
+    names.append(element("span", "", drugLabel(row.drug1, row.drug2, context.key)), element("span", "plus", "+"), element("span", "", drugLabel(row.drug2, row.drug1, context.key)));
     const metric = element("span", "score-cell");
     const bar = element("span", "bar");
     bar.setAttribute("aria-hidden", "true");
@@ -226,10 +206,10 @@ function finishLoading() {
 
 function renderRankings(context, rows, selectedIndex) {
   const visible = rows.slice(0, state.rankLimit);
-  limit.textContent = rows.length < state.rankLimit ? rows.length + " available" : "";
+  limit.textContent = rows.length < state.rankLimit ? "共 " + rows.length + " 组" : "";
   description.textContent = context.name;
   showRows(context, visible, selectedIndex);
-  updateStatus("live", "Live scores");
+  updateStatus("live", "预测结果已加载");
   finishLoading();
 }
 
@@ -252,7 +232,7 @@ async function load(context, {save = true} = {}) {
   }
   state.rows = [];
   limit.textContent = "";
-  if (!cached) updateStatus("loading", "Loading scores");
+  if (!cached) updateStatus("loading", "正在加载评分");
   description.textContent = context.name;
   selectors.setAttribute("data-switching", "");
   for (const panel of loadingPanels) {
@@ -266,14 +246,14 @@ async function load(context, {save = true} = {}) {
     if (state.selection === selection) renderRankings(context, rows);
   } catch {
     if (state.selection !== selection) return;
-    description.textContent = "Could not load " + context.name.toLowerCase() + " rankings.";
-    updateStatus("error", "Scores unavailable");
-    const retry = element("button","retry","Retry");
+    description.textContent = "无法加载" + context.name + "的组合排名。";
+    updateStatus("error", "评分暂不可用");
+    const retry = element("button","retry","重试");
     retry.type = "button";
     retry.addEventListener("click", () => load(context));
-    results.replaceChildren(element("p","empty","The ranking service is temporarily unavailable."), retry);
-    detail.replaceChildren(element("p","muted","Pair details unavailable."));
-    drugProfiles.replaceChildren(element("p","muted","Drug profiles unavailable."));
+    results.replaceChildren(element("p","empty","排名服务暂不可用。"), retry);
+    detail.replaceChildren(element("p","muted","暂无组合详情。"));
+    drugProfiles.replaceChildren(element("p","muted","暂无药物简介。"));
     finishLoading();
   }
 }
