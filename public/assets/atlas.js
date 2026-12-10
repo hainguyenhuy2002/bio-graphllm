@@ -150,11 +150,10 @@ function showRows(context, rows, selectedIndex) {
     drugProfiles.replaceChildren(element("p", "muted", "选择一个组合以查看药物简介。"));
     return;
   }
-  const topScore = Math.max(1, ...rows.map((row) => row.synergy_score));
-  const group = element("div", "rank-table");
+  const group = element("div", rows.length === 10 ? "rank-table rank-table--ten" : "rank-table");
   const header = element("div", "table-head");
   header.setAttribute("aria-hidden","true");
-  header.append(element("span", "", "#"), element("span", "", "药物组合"), element("span", "", "协同评分"));
+  header.append(element("span", "", "排名"), element("span", "", "药物组合"), element("span", "", "协同评分"));
   group.append(header);
   const firstPriority = rows.findIndex((row) => isEmphasized(context, row));
   rows.forEach((row, index) => {
@@ -165,13 +164,8 @@ function showRows(context, rows, selectedIndex) {
     item.setAttribute("aria-pressed", "false");
     const names = element("span", "drug-names");
     names.append(element("span", "", drugLabel(row.drug1, row.drug2, context.key)), element("span", "plus", "+"), element("span", "", drugLabel(row.drug2, row.drug1, context.key)));
-    const metric = element("span", "score-cell");
-    const bar = element("span", "bar");
-    bar.setAttribute("aria-hidden", "true");
-    bar.style.setProperty("--bar", Math.max(0, Math.min(100, row.synergy_score * 100 / topScore)) + "%");
-    bar.append(element("b", ""));
-    metric.append(bar, element("span", "score-text", number.format(row.synergy_score)));
-    item.append(element("span", "rank-number", String(index+1).padStart(2,"0")), names, metric);
+    const metric = element("span", "score-text", number.format(row.synergy_score));
+    item.append(element("span", "rank-number", String(index + 1).padStart(2, "0")), names, metric);
     item.addEventListener("click", () => selectPair(context, index));
     group.append(item);
   });
