@@ -113,9 +113,6 @@ function selectPair(context, index) {
     }
     const caption = element("figcaption");
     caption.append(element("strong", "", label));
-    if (drug?.figure && drug.caption !== "2D chemical structure") {
-      caption.append(element("small", "structure-provenance", drug.caption));
-    }
     figure.append(caption);
     structures.append(figure);
     const profile = element("article", "drug-profile");

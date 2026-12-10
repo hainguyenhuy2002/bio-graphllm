@@ -63,7 +63,6 @@
 
 
 .rank-row[aria-pressed=true]{box-shadow:inset 0 0 0 2px #286449}
-.structure-provenance{color:#496755}
 .ranking-layout{
   --detail-gap:15px;
   --rankings-height:calc(clamp(350px,30vw,425px) + 354px + var(--detail-gap));
@@ -175,7 +174,6 @@
   font-size:var(--text-body);
   line-height:1.3;
 }
-.drug-structure .structure-provenance{display:block;font-size:11px;line-height:1.25;margin-top:2px}
 .drug-profile .source-link{
   margin-top:auto;
   padding-top:5px;
